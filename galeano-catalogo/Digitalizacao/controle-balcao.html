@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Balcão & Ordem de Serviço | Demonstração Galeano.dev</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-[#0b0f17] text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- BANNER DE DEMONSTRAÇÃO -->
+  <div class="bg-emerald-500 text-slate-950 text-[11px] font-black uppercase tracking-widest py-2 px-4 flex flex-wrap items-center justify-center gap-3 shadow-md text-center">
+    <a href="../index.html" class="bg-slate-950 text-white hover:bg-slate-800 px-2.5 py-0.5 rounded transition-colors">&larr; Voltar ao Catálogo</a>
+    <span>💻 DEMONSTRAÇÃO DE DIGITALIZAÇÃO — PAINEL DE BALCÃO & ORDEM DE SERVIÇO</span>
+    <span class="bg-slate-950 text-emerald-400 px-2 py-0.5 rounded">✓ FIM DO CADERNO DE PAPEL</span>
+    <span class="bg-slate-950 text-emerald-400 px-2 py-0.5 rounded">✓ STATUS EM TEMPO REAL</span>
+    <span class="bg-slate-950 text-emerald-400 px-2 py-0.5 rounded">✓ AVISO NO WHATSAPP</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="border-b border-slate-800/80 bg-[#0b0f17]/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-xl">
+          📋
+        </div>
+        <div>
+          <span class="font-extrabold text-lg text-white block leading-none">BalcãoDigital <span class="text-emerald-400">OS</span></span>
+          <span class="text-[11px] text-slate-400">Exemplo de Digitalização para Lojas, Oficinas, Pet Shops e Salões</span>
+        </div>
+      </div>
+
+      <a href="https://wa.me/5511976632542?text=Ol%C3%A1%20Galeano!%20Testei%20o%20Painel%20de%20Balc%C3%A3o%20no%20seu%20cat%C3%A1logo%20e%20quero%20digitalizar%20o%20controle%20da%20minha%20empresa." target="_blank" class="px-4 py-2.5 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-emerald-500/20">
+        💬 Quero Isso no Meu Negócio
+      </a>
+    </div>
+  </header>
+
+  <!-- EXPLICAÇÃO DO PROBLEMA RESOLVIDO -->
+  <section class="max-w-7xl mx-auto px-6 pt-10 pb-4">
+    <div class="p-6 rounded-2xl border border-slate-800 bg-[#111622] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase text-emerald-400 tracking-wider">Como funciona na prática</span>
+        <h1 class="text-xl sm:text-2xl font-black text-white mt-1">Substitua o caderno de balcão e as fichas de papel por um painel simples</h1>
+        <p class="text-slate-400 text-xs sm:text-sm mt-1">
+          Registre o serviço na entrada, acompanhe o andamento da equipe, veja o caixa do dia somado automaticamente e avise o cliente no WhatsApp quando ficar pronto.
+        </p>
+      </div>
+      <button onclick="resetarDemo()" class="shrink-0 px-4 py-2 text-xs font-bold text-slate-300 border border-slate-700 hover:bg-slate-800 rounded-xl transition-colors">
+        🔄 Restaurar Exemplos
+      </button>
+    </div>
+  </section>
+
+  <!-- INDICADORES DO DIA (KPIs AUTOMÁTICOS) -->
+  <section class="max-w-7xl mx-auto px-6 py-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 rounded-2xl border border-slate-800 bg-[#111622]">
+        <span class="text-xs font-bold uppercase text-slate-400 block">Atendimentos Hoje</span>
+        <span id="kpiTotal" class="text-3xl font-black text-white mt-1 block">0</span>
+      </div>
+      <div class="p-5 rounded-2xl border border-slate-800 bg-[#111622]">
+        <span class="text-xs font-bold uppercase text-amber-400 block">Na Fila / Em Execução</span>
+        <span id="kpiAndamento" class="text-3xl font-black text-amber-400 mt-1 block">0</span>
+      </div>
+      <div class="p-5 rounded-2xl border border-slate-800 bg-[#111622]">
+        <span class="text-xs font-bold uppercase text-emerald-400 block">Prontos p/ Retirada</span>
+        <span id="kpiProntos" class="text-3xl font-black text-emerald-400 mt-1 block">0</span>
+      </div>
+      <div class="p-5 rounded-2xl border border-emerald-500/30 bg-[#111622]">
+        <span class="text-xs font-bold uppercase text-slate-400 block">Resumo Financeiro do Dia</span>
+        <span id="kpiFaturamento" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1 block">R$ 0,00</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREA PRINCIPAL: NOVO REGISTRO + PAINEL DE ACOMPANHAMENTO -->
+  <main class="max-w-7xl mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- COLUNA ESQUERDA: ABRIR NOVA ORDEM / ATENDIMENTO -->
+    <div class="lg:col-span-4 space-y-6">
+      <div class="p-6 rounded-2xl border border-slate-800 bg-[#111622]">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-emerald-400 mb-4">+ Registrar Novo Atendimento</h2>
+        
+        <form onsubmit="adicionarOrdem(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">Nome do Cliente *</label>
+            <input type="text" id="osCliente" required placeholder="Ex: Juliana Costa" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f17] border border-slate-800 text-white text-sm focus:border-emerald-400 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">WhatsApp do Cliente (Opcional)</label>
+            <input type="tel" id="osTelefone" placeholder="Ex: 11999999999" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f17] border border-slate-800 text-white text-sm focus:border-emerald-400 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">Serviço ou Pedido *</label>
+            <input type="text" id="osServico" required placeholder="Ex: Banho & Tosa / Troca de Óleo / Ajuste" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f17] border border-slate-800 text-white text-sm focus:border-emerald-400 focus:outline-none">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1">Valor (R$) *</label>
+              <input type="number" id="osValor" step="0.01" required placeholder="85.00" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f17] border border-slate-800 text-white text-sm focus:border-emerald-400 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1">Status Inicial</label>
+              <select id="osStatus" class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f17] border border-slate-800 text-slate-200 text-sm focus:border-emerald-400 focus:outline-none">
+                <option value="fila">Na Fila</option>
+                <option value="andamento">Em Andamento</option>
+                <option value="pronto">Pronto</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">Observação / Previsão</label>
+            <input type="text" id="osObs" placeholder="Ex: Retira às 17h • Pago no Pix" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f17] border border-slate-800 text-white text-sm focus:border-emerald-400 focus:outline-none">
+          </div>
+
+          <button type="submit" class="w-full py-3.5 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-emerald-500/20">
+            💾 Salvar no Painel
+          </button>
+        </form>
+      </div>
+
+      <!-- SIMULAÇÃO RÁPIDA COM 1 CLIQUE -->
+      <div class="p-5 rounded-2xl border border-slate-800 bg-[#111622]">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 block mb-3">⚡ Testar Entrada Rápida (1 Clique)</span>
+        <div class="space-y-2">
+          <button onclick="adicionarExemploRapido('Lucas Martins', 'Troca de Bateria + Teste', 160, 'Garantia 6 meses')" class="w-full p-2.5 rounded-xl bg-[#0b0f17] hover:bg-slate-800 border border-slate-800 text-left text-xs flex justify-between items-center transition-colors">
+            <span class="text-slate-300 font-medium">+ Assistência: Troca de Bateria</span>
+            <span class="text-emerald-400 font-bold">R$ 160</span>
+          </button>
+          <button onclick="adicionarExemploRapido('Patrícia Gomes', 'Pacote Hidratação + Escova', 110, 'Horário agendado 15h')" class="w-full p-2.5 rounded-xl bg-[#0b0f17] hover:bg-slate-800 border border-slate-800 text-left text-xs flex justify-between items-center transition-colors">
+            <span class="text-slate-300 font-medium">+ Salão: Hidratação + Escova</span>
+            <span class="text-emerald-400 font-bold">R$ 110</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUNA DIREITA: LISTA INTERATIVA E FILTROS -->
+    <div class="lg:col-span-8 space-y-5">
+      
+      <!-- BARRA DE FILTROS E BUSCA -->
+      <div class="p-4 rounded-2xl border border-slate-800 bg-[#111622] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2" id="filtrosStatus">
+          <button onclick="definirFiltro('todos')" data-filtro="todos" class="filtro-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 transition-all">
+            Todos
+          </button>
+          <button onclick="definirFiltro('fila')" data-filtro="fila" class="filtro-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0b0f17] text-slate-300 border border-slate-800 hover:border-slate-700 transition-all">
+            ⏳ Na Fila
+          </button>
+          <button onclick="definirFiltro('andamento')" data-filtro="andamento" class="filtro-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0b0f17] text-slate-300 border border-slate-800 hover:border-slate-700 transition-all">
+            🔧 Em Andamento
+          </button>
+          <button onclick="definirFiltro('pronto')" data-filtro="pronto" class="filtro-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0b0f17] text-slate-300 border border-slate-800 hover:border-slate-700 transition-all">
+            ✅ Prontos
+          </button>
+        </div>
+
+        <input type="text" id="buscaOS" oninput="renderizarOrdens()" placeholder="🔍 Buscar cliente ou serviço..." class="px-3.5 py-2 rounded-xl bg-[#0b0f17] border border-slate-800 text-white text-xs focus:border-emerald-400 focus:outline-none">
+      </div>
+
+      <!-- LISTA DE ORDENS DE SERVIÇO -->
+      <div id="listaOrdens" class="space-y-3">
+        <!-- Renderizado via JavaScript -->
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'galeano_demo_os_v1';
+
+    const exemplosIniciais = [
+      { id: 104, cliente: 'Ana Paula Ferreira', telefone: '', servico: 'Banho & Tosa Higiênica (Pet: Thor)', valor: 85.00, status: 'pronto', obs: 'Dona busca às 17h30 • Pago Pix', hora: '14:10' },
+      { id: 103, cliente: 'Carlos Eduardo Silva', telefone: '', servico: 'Troca de Tela + Película 3D', valor: 240.00, status: 'andamento', obs: 'Testando touch antes de fechar', hora: '13:45' },
+      { id: 102, cliente: 'Fernanda Oliveira', telefone: '', servico: 'Ajuste de Barra e Zíper (2 peças)', valor: 65.00, status: 'fila', obs: 'Entrega prometida para amanhã 10h', hora: '11:20' },
+      { id: 101, cliente: 'Roberto Almeida', telefone: '', servico: 'Alinhamento, Balanceamento e Óleo', valor: 320.00, status: 'pronto', obs: 'Veículo liberado no pátio', hora: '09:50' }
+    ];
+
+    let ordens = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...exemplosIniciais];
+    let filtroAtual = 'todos';
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function salvarERenderizar() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ordens));
+      atualizarKPIs();
+      renderizarOrdens();
+    }
+
+    function atualizarKPIs() {
+      const total = ordens.length;
+      const andamento = ordens.filter(o => o.status === 'fila' || o.status === 'andamento').length;
+      const prontos = ordens.filter(o => o.status === 'pronto').length;
+      const faturamento = ordens.reduce((acc, o) => acc + o.valor, 0);
+
+      document.getElementById('kpiTotal').innerText = total;
+      document.getElementById('kpiAndamento').innerText = andamento;
+      document.getElementById('kpiProntos').innerText = prontos;
+      document.getElementById('kpiFaturamento').innerText = formatarMoeda(faturamento);
+    }
+
+    function definirFiltro(novoFiltro) {
+      filtroAtual = novoFiltro;
+      document.querySelectorAll('.filtro-btn').forEach(btn => {
+        if (btn.dataset.filtro === novoFiltro) {
+          btn.className = 'filtro-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 transition-all';
+        } else {
+          btn.className = 'filtro-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0b0f17] text-slate-300 border border-slate-800 hover:border-slate-700 transition-all';
+        }
+      });
+      renderizarOrdens();
+    }
+
+    function adicionarOrdem(e) {
+      e.preventDefault();
+      const cliente = document.getElementById('osCliente').value.trim();
+      const telefone = document.getElementById('osTelefone').value.replace(/\D/g, '');
+      const servico = document.getElementById('osServico').value.trim();
+      const valor = parseFloat(document.getElementById('osValor').value) || 0;
+      const status = document.getElementById('osStatus').value;
+      const obs = document.getElementById('osObs').value.trim() || 'Sem observações adicionais';
+
+      const proximoId = ordens.length > 0 ? Math.max(...ordens.map(o => o.id)) + 1 : 101;
+      const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+      ordens.unshift({ id: proximoId, cliente, telefone, servico, valor, status, obs, hora: agora });
+
+      document.getElementById('osCliente').value = '';
+      document.getElementById('osTelefone').value = '';
+      document.getElementById('osServico').value = '';
+      document.getElementById('osValor').value = '';
+      document.getElementById('osObs').value = '';
+
+      salvarERenderizar();
+    }
+
+    function adicionarExemploRapido(cliente, servico, valor, obs) {
+      const proximoId = ordens.length > 0 ? Math.max(...ordens.map(o => o.id)) + 1 : 101;
+      const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      ordens.unshift({ id: proximoId, cliente, telefone: '', servico, valor, status: 'fila', obs, hora: agora });
+      salvarERenderizar();
+    }
+
+    function mudarStatus(id, novoStatus) {
+      const item = ordens.find(o => o.id === id);
+      if (item) {
+        item.status = novoStatus;
+        salvarERenderizar();
+      }
+    }
+
+    function removerOrdem(id) {
+      ordens = ordens.filter(o => o.id !== id);
+      salvarERenderizar();
+    }
+
+    function resetarDemo() {
+      ordens = [...exemplosIniciais];
+      definirFiltro('todos');
+      salvarERenderizar();
+    }
+
+    function avisarWhatsApp(id) {
+      const item = ordens.find(o => o.id === id);
+      if (!item) return;
+
+      const msg = `✅ *ATUALIZAÇÃO DO SEU ATENDIMENTO (#OS-${item.id})*\n\nOlá, *${item.cliente}*! Tudo bem?\nPassando para avisar que o seu serviço (*${item.servico}*) já está *PRONTO*!\n\n💰 *Valor:* ${formatarMoeda(item.valor)}\n📌 *Obs:* ${item.obs}\n\nQualquer dúvida, estamos à disposição!`;
+      const destino = item.telefone ? `55${item.telefone}` : '';
+      window.open(`https://wa.me/${destino}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function badgeStatus(status) {
+      if (status === 'fila') {
+        return `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">⏳ Na Fila</span>`;
+      }
+      if (status === 'andamento') {
+        return `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">🔧 Em Andamento</span>`;
+      }
+      return `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">✅ Pronto</span>`;
+    }
+
+    function renderizarOrdens() {
+      const termo = document.getElementById('buscaOS').value.toLowerCase().trim();
+      const container = document.getElementById('listaOrdens');
+
+      const filtradas = ordens.filter(o => {
+        const bateStatus = filtroAtual === 'todos' || o.status === filtroAtual;
+        const bateBusca = o.cliente.toLowerCase().includes(termo) || o.servico.toLowerCase().includes(termo) || String(o.id).includes(termo);
+        return bateStatus && bateBusca;
+      });
+
+      if (filtradas.length === 0) {
+        container.innerHTML = `
+          <div class="p-10 rounded-2xl border border-slate-800 bg-[#111622] text-center text-slate-500 text-sm">
+            Nenhum atendimento encontrado neste filtro.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtradas.map(o => `
+        <div class="p-5 rounded-2xl border ${o.status === 'pronto' ? 'border-emerald-500/30' : 'border-slate-800'} bg-[#111622] flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-black text-emerald-400">#OS-${o.id}</span>
+              <span class="text-xs text-slate-500">• Entrada às ${o.hora}</span>
+              ${badgeStatus(o.status)}
+            </div>
+            <h3 class="text-base font-bold text-white">${o.cliente} — <span class="text-slate-300 font-medium">${o.servico}</span></h3>
+            <p class="text-xs text-slate-400">📝 ${o.obs}</p>
+          </div>
+
+          <div class="flex flex-col sm:items-end gap-2.5 shrink-0">
+            <span class="text-lg font-black text-white">${formatarMoeda(o.valor)}</span>
+            
+            <div class="flex flex-wrap items-center gap-2">
+              ${o.status === 'fila' ? `
+                <button onclick="mudarStatus(${o.id}, 'andamento')" class="px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold transition-colors">
+                  Iniciar
+                </button>` : ''}
+              
+              ${o.status !== 'pronto' ? `
+                <button onclick="mudarStatus(${o.id}, 'pronto')" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition-colors">
+                  ✓ Concluir
+                </button>` : `
+                <button onclick="avisarWhatsApp(${o.id})" class="px-3 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition-colors shadow-md shadow-emerald-500/20">
+                  📲 Avisar no Whats
+                </button>`}
+
+              <button onclick="removerOrdem(${o.id})" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-red-500/20 text-slate-400 hover:text-red-400 text-xs font-bold transition-colors" title="Excluir registro">
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    salvarERenderizar();
+  </script>
+
+</body>
+</html>

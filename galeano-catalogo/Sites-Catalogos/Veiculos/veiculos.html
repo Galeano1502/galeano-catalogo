@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Motors | Sistema Web de Veículos & Estoque em Nuvem</title>
+  <meta name="description" content="Portal de veículos seminovos com busca inteligente, banco de dados de estoque e simulador de financiamento.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-heading { font-family: 'Montserrat', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- BANNER COMPLETO DO PLANO PERSONALIZADO (R$ 1.200+) -->
+  <div class="bg-red-600 text-white text-[11px] font-black uppercase tracking-widest py-2 px-4 flex flex-wrap items-center justify-center gap-2 sm:gap-4 shadow-md text-center">
+    <span>⚡ MODELO DE DEMONSTRAÇÃO — PLANO PROJETO PERSONALIZADO (R$ 1.200+)</span>
+    <span class="bg-slate-950 text-red-400 px-2 py-0.5 rounded">✓ SISTEMA WEB SOB MEDIDA</span>
+    <span class="bg-slate-950 text-red-400 px-2 py-0.5 rounded">✓ BANCO DE DADOS EM NUVEM</span>
+    <span class="bg-slate-950 text-red-400 px-2 py-0.5 rounded">✓ INTEGRAÇÕES PERSONALIZADAS</span>
+    <span class="bg-slate-950 text-red-400 px-2 py-0.5 rounded">✓ SUPORTE TÉCNICO COMPLETO</span>
+    <span class="bg-slate-950 text-red-400 px-2 py-0.5 rounded">✓ INCLUI SEO + DOMÍNIO + MAPA</span>
+  </div>
+
+  <!-- NAVEGAÇÃO MULTI-PÁGINAS -->
+  <nav class="sticky top-0 w-full border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md z-50">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-tr from-red-600 to-rose-500 rounded-xl flex items-center justify-center text-white text-xl font-black shadow-lg shadow-red-600/30">
+          🏎️
+        </div>
+        <div>
+          <span class="font-heading text-xl font-black tracking-wider text-white uppercase block leading-none">Apex <span class="text-red-500">Motors</span></span>
+          <span class="text-[10px] text-slate-400 tracking-widest uppercase">www.apexmotors.com.br</span>
+        </div>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-300">
+        <a href="veiculos.html" class="text-red-500 font-bold border-b-2 border-red-500 pb-1">Estoque Dinâmico (Pág. 1)</a>
+        <a href="veiculos-sobre.html" class="hover:text-red-500 transition-colors">Sobre & Garantia (Pág. 2)</a>
+        <a href="veiculos-contato.html" class="hover:text-red-500 transition-colors">Contato & Mapa (Pág. 3)</a>
+      </div>
+
+      <a href="veiculos-contato.html" class="px-5 py-2.5 text-xs font-bold text-white bg-red-600 hover:bg-red-500 rounded-xl uppercase tracking-wider transition-all shadow-lg shadow-red-600/25">
+        Avaliar Meu Usado
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="py-20 px-6 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7 text-left">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 text-xs font-bold uppercase tracking-wide mb-6">
+        🚀 Plataforma Web para Concessionárias & Lojas de Seminovos
+      </div>
+      
+      <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight uppercase">
+        Sistema Web de Veículos <br>com <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-400 to-amber-300">Banco de Dados Integrado</span>
+      </h1>
+      
+      <p class="mt-6 text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+        Gestão e exibição interativa do estoque de automóveis. Filtros em tempo real, calculadoras financeiras, captura de leads e integração com suporte técnico contínuo.
+      </p>
+
+      <div class="mt-10 grid grid-cols-3 gap-6 border-y border-slate-800/80 py-6 max-w-xl">
+        <div>
+          <span class="font-heading text-3xl font-black text-red-500 block">DB Nuvem</span>
+          <span class="text-xs text-slate-400 font-medium">Estoque Conectado</span>
+        </div>
+        <div>
+          <span class="font-heading text-3xl font-black text-red-500 block">100%</span>
+          <span class="text-xs text-slate-400 font-medium">SEO & Responsivo</span>
+        </div>
+        <div>
+          <span class="font-heading text-3xl font-black text-red-500 block">Suporte</span>
+          <span class="text-xs text-slate-400 font-medium">Garantia Técnica</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUSCA COM BANCO DE DADOS EM TEMPO REAL -->
+    <div class="lg:col-span-5">
+      <div class="bg-gradient-to-br from-slate-900 to-slate-950 p-8 rounded-3xl border border-slate-800 shadow-2xl relative">
+        <h3 class="font-heading text-xl font-bold text-white mb-4">🔍 Consulta ao Banco de Dados</h3>
+        
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Buscar Modelo ou Marca</label>
+            <input type="text" id="searchInput" oninput="filtrarVeiculos()" placeholder="Ex: Civic, Compass, Corolla..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-red-500 focus:outline-none">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Categoria</label>
+              <select id="categorySelect" onchange="filtrarVeiculos()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-sm focus:border-red-500 focus:outline-none">
+                <option value="todos">Todas</option>
+                <option value="SUV">SUV</option>
+                <option value="Sedan">Sedan</option>
+                <option value="Hatch">Hatch</option>
+                <option value="Pickup">Pick-up</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Câmbio</label>
+              <select id="cambioSelect" onchange="filtrarVeiculos()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-sm focus:border-red-500 focus:outline-none">
+                <option value="todos">Todos</option>
+                <option value="Automático">Automático</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+          </div>
+
+          <a href="#estoque" class="block w-full py-3.5 bg-red-600 hover:bg-red-500 text-white font-bold text-center text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-red-600/20">
+            Filtrar Estoque em Tempo Real &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DINÂMICO -->
+  <section id="estoque" class="py-20 px-6 max-w-7xl mx-auto border-t border-slate-900">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase text-red-500 tracking-wider">Registros do Banco de Dados</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Veículos Disponíveis no Sistema</h2>
+      </div>
+      <span class="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-4 py-2 rounded-xl" id="contadorVeiculos">Carregando dados...</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="listaVeiculos">
+      <!-- Renderizado via JS -->
+    </div>
+  </section>
+
+  <!-- SIMULADOR INTERATIVO -->
+  <section id="simulador" class="py-20 px-6 max-w-5xl mx-auto border-t border-slate-900">
+    <div class="bg-gradient-to-br from-slate-900 to-slate-950 p-8 sm:p-12 rounded-3xl border border-slate-800 shadow-2xl">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase text-red-500 tracking-wider">Funcionalidade Sob Medida</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Calculadora Interativa de Financiamento</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-6">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Valor Estimado do Veículo (R$)</label>
+            <input type="number" id="valorVeiculo" value="85000" oninput="calcularFinanciamento()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-red-500 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Valor de Entrada (R$)</label>
+            <input type="number" id="valorEntrada" value="25000" oninput="calcularFinanciamento()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-red-500 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Número de Parcelas</label>
+            <select id="numParcelas" onchange="calcularFinanciamento()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-sm focus:border-red-500 focus:outline-none">
+              <option value="24">24x Mês</option>
+              <option value="36">36x Mês</option>
+              <option value="48" selected>48x Mês</option>
+              <option value="60">60x Mês</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 p-8 rounded-2xl border border-slate-800 text-center flex flex-col justify-between h-full">
+          <div>
+            <span class="text-xs uppercase text-slate-400 font-bold block mb-2">Valor Estimado da Parcela</span>
+            <span class="font-heading text-4xl font-black text-red-500 block mb-2" id="resultadoParcela">R$ 1.850,00 /mês</span>
+          </div>
+
+          <a href="https://wa.me/5511976632542?text=Ol%C3%A1!%20Fiz%20uma%20simula%C3%A7%C3%A3o%20no%20sistema%20e%20gostaria%20de%20aprovar%20meu%20cr%C3%A9dito." target="_blank" class="mt-8 w-full py-4 bg-red-600 hover:bg-red-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xl shadow-red-600/20 block">
+            Enviar Proposta via WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 px-6 border-t border-slate-900 bg-slate-950 text-center text-slate-500 text-xs">
+    <p>&copy; 2026 Apex Motors. Demonstração do Plano Projeto Personalizado — Sistema desenvolvido por <a href="https://galeano-dev.vercel.app" class="text-slate-300 underline hover:text-red-500">Galeano.dev</a></p>
+  </footer>
+
+  <!-- SCRIPT INTERATIVO EM JAVASCRIPT -->
+  <script>
+    const veiculos = [
+      { id: 1, nome: "Jeep Compass Longitude 1.3 Turbo", ano: "2023/2023", km: "28.000", cambio: "Automático", comb: "Flex", categoria: "SUV", preco: "138.900", emoji: "🚘" },
+      { id: 2, nome: "Honda Civic Touring 1.5 Turbo", ano: "2021/2021", km: "42.000", cambio: "Automático", comb: "Gasolina", categoria: "Sedan", preco: "129.000", emoji: "🏎️" },
+      { id: 3, nome: "Toyota Corolla XEi 2.0 Flex", ano: "2022/2022", km: "35.000", cambio: "Automático", comb: "Flex", categoria: "Sedan", preco: "124.500", emoji: "🚗" },
+      { id: 4, nome: "Volkswagen Polo Highline 200 TSI", ano: "2023/2024", km: "18.000", cambio: "Automático", comb: "Flex", categoria: "Hatch", preco: "98.900", emoji: "🚘" },
+      { id: 5, nome: "Toyota Hilux SRX 2.8 4x4 Diesel", ano: "2022/2022", km: "51.000", cambio: "Automático", comb: "Diesel", categoria: "Pickup", preco: "245.000", emoji: "🛻" },
+      { id: 6, nome: "Chevrolet Onix Premier 1.0 Turbo", ano: "2022/2023", km: "31.000", cambio: "Automático", comb: "Flex", categoria: "Hatch", preco: "84.900", emoji: "🚗" }
+    ];
+
+    function renderizarEstoque(lista) {
+      const container = document.getElementById('listaVeiculos');
+      document.getElementById('contadorVeiculos').innerText = `Mostrando ${lista.length} de ${veiculos.length} registros no banco de dados`;
+      
+      if (lista.length === 0) {
+        container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 font-medium">Nenhum veículo retornado pela busca no banco de dados.</div>`;
+        return;
+      }
+
+      container.innerHTML = lista.map(v => `
+        <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 hover:border-red-500/50 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-full h-48 rounded-xl bg-slate-950 flex flex-col items-center justify-center text-6xl mb-6 relative border border-slate-800">
+              ${v.emoji}
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-red-600/90 text-white rounded-md text-[10px] font-black uppercase">${v.categoria}</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-red-400 transition-colors">${v.nome}</h3>
+            
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-400 mb-6 bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
+              <div>📅 <strong>Ano:</strong> ${v.ano}</div>
+              <div>KM: <strong>${v.km}</strong></div>
+              <div>⚙️ <strong>Câmbio:</strong> ${v.cambio}</div>
+              <div>⛽ <strong>Comb:</strong> ${v.comb}</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-end mb-4">
+              <span class="text-xs text-slate-400 font-medium">Valor</span>
+              <span class="text-2xl font-black text-white">R$ ${v.preco}</span>
+            </div>
+            <a href="https://wa.me/5511976632542?text=Ol%C3%A1!%20Interesse%20no%20ve%C3%ADculo%20${encodeURIComponent(v.nome)}." target="_blank" class="block w-full text-center py-3 bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold uppercase rounded-xl transition-all shadow-md shadow-red-600/20">
+              Enviar Proposta
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filtrarVeiculos() {
+      const texto = document.getElementById('searchInput').value.toLowerCase();
+      const cat = document.getElementById('categorySelect').value;
+      const cambio = document.getElementById('cambioSelect').value;
+
+      const filtrados = veiculos.filter(v => {
+        const bateTexto = v.nome.toLowerCase().includes(texto);
+        const bateCat = cat === 'todos' || v.categoria === cat;
+        const bateCambio = cambio === 'todos' || v.cambio === cambio;
+        return bateTexto && bateCat && bateCambio;
+      });
+
+      renderizarEstoque(filtrados);
+    }
+
+    function calcularFinanciamento() {
+      const valorTotal = parseFloat(document.getElementById('valorVeiculo').value) || 0;
+      const entrada = parseFloat(document.getElementById('valorEntrada').value) || 0;
+      const parcelas = parseInt(document.getElementById('numParcelas').value) || 48;
+      const valorFinanciado = Math.max(0, valorTotal - entrada);
+      
+      if (valorFinanciado <= 0) {
+        document.getElementById('resultadoParcela').innerText = "R$ 0,00";
+        return;
+      }
+
+      const taxaJuros = 0.0145;
+      const parcelaEstimada = (valorFinanciado * (taxaJuros * Math.pow(1 + taxaJuros, parcelas))) / (Math.pow(1 + taxaJuros, parcelas) - 1);
+      document.getElementById('resultadoParcela').innerText = `R$ ${parcelaEstimada.toFixed(2).replace('.', ',')} /mês`;
+    }
+
+    renderizarEstoque(veiculos);
+    calcularFinanciamento();
+  </script>
+
+</body>
+</html>

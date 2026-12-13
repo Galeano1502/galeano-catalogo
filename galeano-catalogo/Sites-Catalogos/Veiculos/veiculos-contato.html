@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliação de Usado, Contato & Mapa | Apex Motors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-heading { font-family: 'Montserrat', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+
+  <!-- BANNER EXPLICATIVO DA PÁGINA 3 -->
+  <div class="bg-red-600 text-white text-[11px] font-black uppercase tracking-widest text-center py-2 px-4">
+    📍 PÁGINA 3 DE 3 (PLANO R$ 1.200+) — Formulário de Avaliação & Localização no Google Maps
+  </div>
+
+  <!-- NAVEGAÇÃO -->
+  <nav class="sticky top-0 w-full border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md z-50">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-tr from-red-600 to-rose-500 rounded-xl flex items-center justify-center text-white text-xl font-black">🏎️</div>
+        <span class="font-heading text-xl font-black tracking-wider text-white uppercase">Apex <span class="text-red-500">Motors</span></span>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-300">
+        <a href="veiculos.html" class="hover:text-red-500 transition-colors">Estoque Dinâmico (Pág. 1)</a>
+        <a href="veiculos-sobre.html" class="hover:text-red-500 transition-colors">Sobre & Garantia (Pág. 2)</a>
+        <a href="veiculos-contato.html" class="text-red-500 font-bold border-b-2 border-red-500 pb-1">Contato & Mapa (Pág. 3)</a>
+      </div>
+
+      <a href="#troca" class="px-5 py-2.5 text-xs font-bold text-white bg-red-600 hover:bg-red-500 rounded-xl uppercase tracking-wider">
+        Avaliar Meu Usado
+      </a>
+    </div>
+  </nav>
+
+  <!-- FORMULÁRIO DE AVALIAÇÃO DO USADO -->
+  <section id="troca" class="py-16 px-6 max-w-5xl mx-auto">
+    <div class="bg-slate-900/40 p-8 sm:p-12 rounded-3xl border border-slate-800">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase text-red-500 tracking-wider">Avaliação de Usado</span>
+        <h1 class="text-3xl font-extrabold text-white mt-1">Quer Vender ou Dar Seu Carro na Troca?</h1>
+        <p class="text-slate-400 text-sm mt-2">Preencha os dados do seu veículo atual para nossa equipe avaliar e enviar uma proposta</p>
+      </div>
+
+      <form class="space-y-6" onsubmit="event.preventDefault(); alert('Formulário de avaliação enviado! No sistema real, estes dados vão para a mesa de compra da concessionária.');">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Marca / Modelo</label>
+            <input type="text" required placeholder="Ex: Hyundai HB20" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-red-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Ano de Fabricação</label>
+            <input type="text" required placeholder="Ex: 2020/2021" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-red-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Quilometragem (KM)</label>
+            <input type="text" required placeholder="Ex: 55.000 KM" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-red-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Seu Nome Completo</label>
+            <input type="text" required placeholder="Ex: Rodrigo Fonseca" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-red-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Seu WhatsApp</label>
+            <input type="tel" required placeholder="(11) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-red-500 focus:outline-none">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-red-600 hover:bg-red-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xl shadow-red-600/20">
+          Solicitar Avaliação do Meu Veículo &rarr;
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO & MAPA INTERATIVO (HERANÇA DOS PLANOS R$ 650 INCLUSA) -->
+  <section class="py-16 px-6 max-w-6xl mx-auto border-t border-slate-900">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl font-extrabold text-white uppercase mb-6">Showroom Presencial</h2>
+        
+        <div class="space-y-4 text-slate-300 text-sm">
+          <div class="flex items-start gap-3">
+            <span class="text-red-500 text-lg">📍</span>
+            <div>
+              <strong class="text-white block">Endereço do Showroom:</strong>
+              Av. Armando de Salles Oliveira, 1200 — Parque Suzano, Suzano - SP
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="text-red-500 text-lg">🕒</span>
+            <div>
+              <strong class="text-white block">Atendimento Presencial:</strong>
+              Segunda a Sexta: 08:30 às 19:00 | Sábados: 08:30 às 17:00
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="text-red-500 text-lg">📞</span>
+            <div>
+              <strong class="text-white block">Suporte e Vendas:</strong>
+              (11) 97663-2542 | atendimento@apexmotors.com.br
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAPA EMBUTIDO GOOGLE MAPS -->
+      <div class="rounded-2xl border border-slate-800 overflow-hidden h-80 shadow-2xl">
+        <iframe 
+          title="Mapa Apex Motors" 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.387877685601!2d-46.3134177!3d-23.5365518!2m3!1f0!f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce7363f820bb1b%3A0xb36a04a37e96b990!2sSuzano%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-8 px-6 text-center text-slate-600 text-xs border-t border-slate-900">
+    <p>&copy; 2026 Apex Motors — Desenvolvido por <a href="https://galeano-dev.vercel.app" class="text-slate-300 underline hover:text-red-500">Galeano.dev</a></p>
+  </footer>
+
+</body>
+</html>
